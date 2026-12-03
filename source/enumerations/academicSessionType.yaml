@@ -10,7 +10,7 @@ description: |
   - period: Any other period within an academic year
 
   Implementations may add further values beyond those listed above, provided they do not overlap in definition with existing values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - academic_year
   - semester
   - trimester

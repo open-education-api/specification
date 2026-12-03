@@ -21,7 +21,7 @@ description: |
   | `work_based`         | Learning through practical work or workplace experience   |
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - blended
   - coil
   - hybrid

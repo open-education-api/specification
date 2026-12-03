@@ -33,7 +33,7 @@ description: |
   This is an *extensible enumeration*. Implementers MAY introduce other recognised
   taxonomies, institutional or national frameworks.  
 
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - bloom_1
   - bloom_2
   - bloom_3

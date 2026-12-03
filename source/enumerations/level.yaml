@@ -19,7 +19,7 @@ description: |
   - nt2_2: Dutch as a second language, Programme II, intended for higher education or professional purposes (CEFR level B2)
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - pre_vocational
   - secondary_vocational_education  
   - secondary_vocational_education_1  

@@ -24,7 +24,7 @@ description: |
     - test_component: the testComponent object can be expanded.
     - test_component_offering: the testComponentOffering object can be expanded.
     - year: the academicSession object indicating the year can be expanded.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
 - academic_session
 - building
 - child
