@@ -1,13 +1,13 @@
 name: Change request
-description: Use this form to specify all OOAPI change requests
+description: Use this form to specify all OEAPI change requests
 title: "[Change request]: "
 labels: [Needs triage]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to file a change request for the OOAPI specification.
-        *Please answer the following questions about the requested change so the OOAPI work group can handle your request.*
+        Thank you for taking the time to file a change request for the OEAPI specification.
+        *Please answer the following questions about the requested change so the OEAPI work group can handle your request.*
   - type: input
     id: organization
     attributes:
@@ -41,7 +41,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: What version of the OOAPI are you targeting?
+      description: What version of the OEAPI are you targeting?
       options:
         - v5
         - v6
@@ -58,7 +58,7 @@ body:
     id: supporting-institutions
     attributes:
       label: Which institutions support this change?
-      description: Changes to the OOAPI specification have to be supported by at least one educational institution that officially participates in the OOAPI workgroup before they will be considered.
+      description: Changes to the OEAPI specification have to be supported by at least one educational institution that officially participates in the OEAPI workgroup before they will be considered.
       multiple: true
       options:
         - Avans University (Piet Brekelmans)
@@ -82,5 +82,5 @@ body:
   - type: textarea
     id: your-question
     attributes:
-      label: What is your question for the OOAPI work group?
+      label: What is your question for the OEAPI work group?
       description: Do you need a particular decision to continu working on this issue.

@@ -11,7 +11,7 @@ description: |
   - spell_checker_on_screen: On-screen spell checking tool enabled during writing tasks
 
   This is an extensible enumeration. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - extra_time
   - spoken
   - spell_checker_on_screen

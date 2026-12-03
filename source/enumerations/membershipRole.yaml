@@ -11,7 +11,7 @@ description: |
   - guest: External participant with an atypical role
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - student
   - lecturer
   - teaching_assistant

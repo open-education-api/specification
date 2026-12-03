@@ -12,7 +12,7 @@ description: |
   - o: other gender identity, not officially classified as m/f/x
   - u: unknown or not registered
   - n: not applicable, e.g. for non-person entities or gender-irrelevant use cases
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - m
   - f
   - x
