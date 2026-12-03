@@ -8,7 +8,7 @@
 
 import fs from 'fs';
 
-function renameOoapiEnum(node) {
+function renameOeapiEnum(node) {
   let count = 0;
 
   function walk(obj) {
@@ -641,8 +641,8 @@ function preprocessForZudoku(inputFile, outputFile) {
   const added = addEnumDescriptionsToArrayLevel(spec);
   console.log(`✅ Added enum descriptions to array level: ${added}`);
 
-  // Ensure OOAPI extensible enums are visible in Zudoku by materializing them as OpenAPI enums
-  const replaced = renameOoapiEnum(spec);
+  // Ensure OEAPI extensible enums are visible in Zudoku by materializing them as OpenAPI enums
+  const replaced = renameOeapiEnum(spec);
   console.log(`✅ Replaced x-oeapi-extensible-enum -> enum: ${replaced}`);
 
   // Sort component schemas alphabetically for Zudoku
