@@ -1,12 +1,12 @@
 name: Feedback
-description: Use this form to provide feedback on the OOAPI development during feedback windows.
+description: Use this form to provide feedback on the OEAPI development during feedback windows.
 title: "[Feedback]: "
 labels: ["type: feedback"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to provide feedback for the OOAPI development.
+        Thank you for taking the time to provide feedback for the OEAPI development.
         *When a version is not in active development please use the issue template to create an issue to be picked up for the next release.*
   - type: input
     id: organization
@@ -41,7 +41,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: What version of the OOAPI are you targeting?
+      description: What version of the OEAPI are you targeting?
       options:
         - v6.0
     validations:
@@ -60,6 +60,6 @@ body:
     id: usecases
     attributes:
       label: Your uses case(s)
-      description: If possible please describe your OOAPI use case(s) for context
+      description: If possible please describe your OEAPI use case(s) for context
     validations:
       required: false

@@ -11,7 +11,7 @@ description: |
   - portfolio_assessment: Evaluation based on a collection of the candidate's work over time.
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - unknown
   - test_on_paper
   - digital_test

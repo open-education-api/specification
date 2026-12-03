@@ -35,7 +35,7 @@ content:
     schema:
       $ref: 'ProblemVersionNotAcceptable.yaml'
     examples:
-      unsupportedOoapiVersion:
+      unsupportedOeapiVersion:
         summary: "Requested OEAPI version is not supported"
         description: |
           Example where the client requests OEAPI version 5.0 and the server

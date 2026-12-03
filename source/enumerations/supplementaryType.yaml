@@ -20,7 +20,7 @@ description: |
   | `video`     | Video media referenced via a URI (for example recordings or trailers)    |
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - image
   - text_http
   - text_md

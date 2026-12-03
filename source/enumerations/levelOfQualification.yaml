@@ -20,7 +20,7 @@ description: |
   - eqf_8: Knowledge at the most advanced frontier of a field, typically doctoral level
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - eqf_0
   - eqf_1
   - eqf_2

@@ -14,7 +14,7 @@ description: |
   - conference_room: Room intended for meetings, discussions or presentations.
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - general_purpose
   - lecture_room
   - computer_room

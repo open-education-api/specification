@@ -11,7 +11,7 @@ description: |
   - school: An organisational unit typically used in primary, secondary, or specialised higher education contexts
 
   This is an extensible enumeration. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - root
   - institute
   - department

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Release 6.0 changes
 
+## [6.0-final Fix x-ooapi-extensible-enum to x-oeapi-extensible-enum] - 2026-12-03
+
+### Fixed
+- All x-ooapi-extensible-enum are now x-oeapi-extensible-enum
+- Other ooapi references are updated to oeapi
+- Removed an unussed workflow
+
 ## [6.0-RC.3 Fixed vacuum error no-unnecessary-combinator] - 2026-08-25
 
 ### Fixed
@@ -196,7 +203,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [6.0.0 Add 406 Not Acceptable for unsupported version negotiation] - 2025-11-27
 
 ### Added
-- Defined `406 Not Acceptable` as the response for unsupported OOAPI or consumer versions when no lower compatible minor version is available.
+- Defined `406 Not Acceptable` as the response for unsupported OEAPI or consumer versions when no lower compatible minor version is available.
 
 ## [6.0.0 Consolidate xxxOfferingAssociation models] - 2025-11-29
 
@@ -408,7 +415,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [6.0.0 Switch to OpenAPI 3.1.1] - 2025-09-17
 
 ### Changed
-- Changed: Switched to [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html). OOAPI v5 used OpenAPI v3.0.3. Note: This change may require updates to client code generation and validation tools to ensure compatibility with the new specification format. This upgrade brings full JSON Schema Draft 2020-12 compatibility, meaning all standard JSON Schema keywords are now supported. 
+- Changed: Switched to [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html). OEAPI v5 used OpenAPI v3.0.3. Note: This change may require updates to client code generation and validation tools to ensure compatibility with the new specification format. This upgrade brings full JSON Schema Draft 2020-12 compatibility, meaning all standard JSON Schema keywords are now supported. 
 
 ## [6.0.0 Standardise use of language codes ] - 2025-09-26
 
@@ -648,7 +655,7 @@ improved readability of the attempts path by removing array
 
 ### Changed
 - Change required fields.
-  - **Explanation**: since OOAPI is used in a lot of different contexts we aimed to minimize the required fields. If a certain non-required field is required in a certain context, this should be specified in the consumer. We did keep some requirements however, because we feel the entities would become meaningless or hard to recognize otherwise. We also added some new requirements for consistency.
+  - **Explanation**: since OEAPI is used in a lot of different contexts we aimed to minimize the required fields. If a certain non-required field is required in a certain context, this should be specified in the consumer. We did keep some requirements however, because we feel the entities would become meaningless or hard to recognize otherwise. We also added some new requirements for consistency.
     - These fields are **always** required (if they exist for that entity)"
       - `<entity>Id`
       - `primaryCode`
@@ -853,7 +860,7 @@ The v5.0.0 release is the same as 5.0.0 RC2.
 ## [5.0.0 RC1] - 2022-06-08
 
 ### Added
-- Added group functionality to OOAPI
+- Added group functionality to OEAPI
 - An `ext` objects to all collection endpoints
 - Adds consumer functionality to all entities, including a query parameter to request entities meant for a specific consumer
 - Added descriptions for HTTP error responses: 400, 401, 403, 404, 405, 429 and 500. Fixes #125 and #144.
@@ -917,7 +924,7 @@ The v5.0.0 release is the same as 5.0.0 RC2.
 
 ### Documentation
 - rename of changed.md file on version level to release file on version level to provide for additional release information fo future releases
-- Added a single CHANGELOG.md file to track all changes to the OOAPI specification repository.
+- Added a single CHANGELOG.md file to track all changes to the OEAPI specification repository.
 - Added Explanation on associations
 - Improved explanation on Markdown
 - Include README.md into documentation website update readme to allow for relative linking of version 5 in to ease testing in development
