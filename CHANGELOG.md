@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Release 6.0 changes
 
+## [6.0-final Fix x-ooapi-extensible-enum to x-oeapi-extensible-enum] - 2026-08-25
+
+### Fixed
+- All x-ooapi-extensible-enum are now x-oeapi-extensible-enum
+- Other ooapi references are updated to oeapi
+- Removed an unussed workflow
+
 ## [6.0-RC.3 Fixed vacuum error no-unnecessary-combinator] - 2026-08-25
 
 ### Fixed
