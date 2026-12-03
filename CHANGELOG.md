@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Release 6.0 changes
 
-## [6.0-Final Fixed vacuum error no-unnecessary-combinator] - 2026-12-03
+## [6.0-Final Remove parameter `consumer`] - 2026-12-03
 
 ### Fixed
 - Removed the `consumer` parameter. As specified in ADR0005, the consumer is now identified in the request header.
