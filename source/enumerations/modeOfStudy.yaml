@@ -8,7 +8,7 @@ description: |
   - self_paced: Student sets their own pace and timing for study
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - full_time
   - part_time
   - dual_training

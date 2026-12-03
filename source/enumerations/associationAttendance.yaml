@@ -8,7 +8,7 @@ description: |
   - absent: individual did not attend
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - unknown
   - not_started
   - unfinished

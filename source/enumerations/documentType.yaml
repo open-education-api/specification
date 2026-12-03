@@ -15,7 +15,7 @@ description: |
     - other: Any other type of document not listed above
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - additional_document
   - assessment_form
   - assessment_model
