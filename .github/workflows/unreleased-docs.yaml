@@ -89,7 +89,7 @@ jobs:
       - name: Build Zudoku docs (bundle + preprocess + build)
         run: |
           set -euo pipefail
-          node build_oeapi.js source/spec.yaml oeapi.json oeapi.yaml oeapi.zudoku.json /specification/unreleased
+          node scripts/build_oeapi.js source/spec.yaml oeapi.json oeapi.yaml oeapi.zudoku.json /specification/unreleased
 
       # 7) Checkout publication repository into ./target
       - name: Checkout publication repository (open-education-api.github.io)
@@ -110,7 +110,7 @@ jobs:
           rsync -a oeapi-*.json oeapi-*.yaml "${DEST}/"
           mkdir -p "target/unreleased/changelog"
           rsync -a "CHANGELOG.md" "target/unreleased/changelog/"
-          
+
       # 9) Commit and push only if there are changes in the publication repo.
       - name: Commit and push publication repo changes (if any)
         env:
