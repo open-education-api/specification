@@ -61,7 +61,7 @@ run("redocly", ["bundle", spec, "-o", versionedJson]);
 run("redocly", ["bundle", spec, "-o", versionedYaml]);
 
 // preprocess specification for zudoku
-run("node", ["preprocess_zudoku.js", versionedJson, zudokujson]);
+run("node", ["scripts/preprocess_zudoku.js", versionedJson, zudokujson]);
 
 // build zudoku static website
 run("npm", ["i", "zudoku", "react", "react-dom"]);
