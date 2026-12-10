@@ -33,6 +33,9 @@ import YAML from "yaml";
  *   oeapiMinVersions:
  *     - v6.1
  *     - v7.0
+ * include:
+ *   tags:
+ *     - courses
  * consumers:
  *   - consumer-example:
  *       path: source/consumers/consumer-example
@@ -48,6 +51,7 @@ import YAML from "yaml";
  * - parameters are merged by name and in;
  * - _delete: true removes a matching parameter;
  * - other arrays replace the base array.
+ * - include.tags keeps matching operations and tags after applying overlays.
  */
 
 /**
@@ -295,6 +299,96 @@ info.set("x-profile", generatedSpec.createNode({
     readYaml(path.join(profileDir, consumer.path, "consumer.yaml"))
   )
 }));
+
+/**
+ * Apply the profile's tag selection to the merged specification.
+ *
+ * An operation is kept if at least one of its tags is included. Remove the
+ * other tags from that operation and drop paths with no remaining operations.
+ * Local path item references are resolved relative to the generated spec.
+ */
+if (profile.include?.tags !== undefined) {
+  const includeTags = profile.include.tags;
+  if (!Array.isArray(includeTags) || includeTags.some(tag => typeof tag !== "string")) {
+    throw new Error("profile.yaml: include.tags must be a list of tag names.");
+  }
+
+  const allowedTags = new Set(includeTags);
+  const methods = ["get", "put", "post", "delete", "options", "head", "patch", "trace"];
+  const paths = generatedSpec.get("paths", true);
+  const documents = new Map([[generatedSpecFile, generatedSpec]]);
+  const dirtyDocuments = new Set();
+  const filteredItems = new Map();
+
+  function filterTags(tags, tagName) {
+    if (!YAML.isSeq(tags)) return;
+    tags.items = tags.items.filter(tag => allowedTags.has(tagName(tag)));
+  }
+
+  if (YAML.isMap(paths)) {
+    for (const { key, value } of [...paths.items]) {
+      if (!key.value.startsWith("/") || !YAML.isMap(value)) continue;
+
+      let item = value;
+      let file = generatedSpecFile;
+      const ref = item.get("$ref");
+      if (typeof ref === "string") {
+        const [relativeFile, fragment] = ref.split("#", 2);
+        file = relativeFile ? path.join(generatedDir, decodeURIComponent(relativeFile)) : file;
+        if (path.relative(generatedDir, file).split(path.sep)[0] === "..") {
+          throw new Error(`Path item reference must stay inside generated/: ${ref}`);
+        }
+        if (!documents.has(file)) documents.set(file, readYamlDocument(file));
+        const document = documents.get(file);
+        const pointer = fragment
+          ? decodeURIComponent(fragment).slice(1).split("/")
+            .map(part => part.replace(/~1/g, "/").replace(/~0/g, "~"))
+          : [];
+        item = pointer.length ? document.getIn(pointer, true) : document.contents;
+        if (!YAML.isMap(item) || item.has("$ref")) {
+          throw new Error(`Expected a local reference to a path item: ${ref}`);
+        }
+      }
+
+      // Multiple paths can reference the same path item.
+      if (!filteredItems.has(item)) {
+        let hasOperations = false;
+        for (const method of methods) {
+          const operation = item.get(method, true);
+          if (!YAML.isMap(operation)) continue;
+          const tags = operation.get("tags", true);
+          filterTags(tags, tag => tag.value);
+          if (YAML.isSeq(tags) && tags.items.length) {
+            hasOperations = true;
+          } else {
+            item.delete(method);
+          }
+        }
+        filteredItems.set(item, hasOperations);
+      }
+
+      if (filteredItems.get(item)) {
+        if (file !== generatedSpecFile) dirtyDocuments.add(file);
+      } else {
+        paths.delete(key.value);
+      }
+    }
+  }
+
+  // Keep the declared tags and sidebar groups in sync with the selection.
+  filterTags(generatedSpec.get("tags", true), tag => tag.get("name"));
+  const groups = generatedSpec.get("x-tagGroups", true);
+  if (YAML.isSeq(groups)) {
+    groups.items = groups.items.filter(group => {
+      const tags = group.get("tags", true);
+      filterTags(tags, tag => tag.value);
+      return YAML.isSeq(tags) && tags.items.length > 0;
+    });
+  }
+
+  for (const file of dirtyDocuments) writeYamlDocument(file, documents.get(file));
+}
+
 console.log(`Adding info to ${generatedSpecFile}`);
 writeYamlDocument(generatedSpecFile, generatedSpec);
 console.log(`Specification tree written to ${generatedDir}.`);
