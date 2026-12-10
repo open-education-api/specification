@@ -59,8 +59,13 @@ const versionedYaml = versionedFile(yaml);
 
 const indexLines = readFileSync("index.mdx", "utf8").split(/\r?\n/);
 if (version) {
-  const expectedTitle = `OEAPI - V${version}`;
-  if (!indexLines.some((line) => /^(?:#\s+|title:\s*["']?)/.test(line.trim()) && line.includes(`${expectedTitle} `))) {
+  const expectedTitle = `OEAPI - V${bundleVersion.replace(/^v/i, "")}`;
+  if (!indexLines.some((line) => {
+    const title = line.trim()
+      .match(/^(?:#\s+|title:\s*["']?)(.*)$/)?.[1]
+      .replace(/["']$/, "");
+    return title === expectedTitle || title?.startsWith(`${expectedTitle} `);
+  })) {
     const foundTitle = indexLines[0]?.match(/^#\s+OEAPI\s+-\s+\S+/)?.[0];
     errors.push(`index.mdx: expected title "${expectedTitle} ..."; found: ${foundTitle ? `${foundTitle} ...` : indexLines[0] ?? "(missing)"}`);
   }
