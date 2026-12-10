@@ -3,6 +3,7 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { basename, extname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 function run(cmd, args, env = {}) {
   const r = spawnSync(cmd, args, {
@@ -61,7 +62,8 @@ run("redocly", ["bundle", spec, "-o", versionedJson]);
 run("redocly", ["bundle", spec, "-o", versionedYaml]);
 
 // preprocess specification for zudoku
-run("node", ["scripts/preprocess_zudoku.js", versionedJson, zudokujson]);
+const preprocessZudoku = fileURLToPath(new URL("./preprocess_zudoku.js", import.meta.url));
+run("node", [preprocessZudoku, versionedJson, zudokujson]);
 
 // build zudoku static website
 run("npm", ["i", "zudoku", "react", "react-dom"]);
