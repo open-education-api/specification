@@ -37,7 +37,7 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
-      
+
       # 2) Setup Node for running build_oeapi.js.
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -101,7 +101,7 @@ jobs:
       - name: Build (bundle + docs)
         run: |
           set -euo pipefail
-          node build_oeapi.js "$SPECIFICATION" oeapi.json oeapi.yaml oeapi.zudoku.json "/$SITE_PATH"
+          node scripts/build_oeapi.js "$SPECIFICATION" oeapi.json oeapi.yaml oeapi.zudoku.json "/$SITE_PATH"
           SPEC_VERSION="$(node -e '
             const fs = require("node:fs");
             const source = fs.readFileSync(process.env.SPECIFICATION, "utf8");
