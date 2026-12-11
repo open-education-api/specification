@@ -25,7 +25,7 @@ description: |
   | `workshop`          | Intensive session focused on practical skills or knowledge.    |
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - consultation
   - excursion
   - external

@@ -17,7 +17,7 @@ description: |
   | `promo`        | A short promotional highlight or teaser             |
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - announcement
   - badge
   - marketing

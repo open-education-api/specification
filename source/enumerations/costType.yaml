@@ -8,7 +8,7 @@ description: |
     - total_costs: the total amount a student is required to pay to participate in this offering
 
   Implementations may add additional values beyond those listed above, provided they do not overlap in meaning with existing values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - stap_eligible
   - total_costs
 example: total_costs

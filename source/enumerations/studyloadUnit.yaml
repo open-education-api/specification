@@ -9,7 +9,7 @@ description: |
   - hour: Plain number of hours, regardless of context (e.g. used for informal or modular learning units).
 
   This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - contact_time
   - ects
   - sbu

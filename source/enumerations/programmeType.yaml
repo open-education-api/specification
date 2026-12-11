@@ -10,7 +10,7 @@ description: |
   - specification: A further defined variant or subset of a track or specialisation
 
   This is an extensible enumeration. Use the prefix `x-` for custom values.
-x-ooapi-extensible-enum:
+x-oeapi-extensible-enum:
   - programme
   - minor
   - honours
