@@ -29,7 +29,6 @@ get:
             - instructors
             - organisation
     - $ref: '../parameters/fields.yaml'
-    - $ref: '../parameters/consumer.yaml'
     - $ref: '../parameters/returnTimelineOverrides.yaml'
   responses:
     '200':

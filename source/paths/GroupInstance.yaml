@@ -26,7 +26,6 @@ get:
             - organisation
             - academic_session
     - $ref: '../parameters/fields.yaml'
-    - $ref: '../parameters/consumer.yaml'
   responses:
     '200':
       description: OK
