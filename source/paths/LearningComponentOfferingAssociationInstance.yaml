@@ -27,7 +27,6 @@ get:
             - learning_component_offering
             - rooms
     - $ref: '../parameters/fields.yaml'
-    - $ref: '../parameters/consumer.yaml'
   responses:
     '200':
       description: OK

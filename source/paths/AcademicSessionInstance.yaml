@@ -27,7 +27,6 @@ get:
             - children
             - year
     - $ref: '../parameters/fields.yaml'
-    - $ref: '../parameters/consumer.yaml'
   responses:
     '200':
       description: OK
