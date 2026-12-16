@@ -259,6 +259,11 @@ tags:
     description: |
       <SchemaDefinition schemaRef="#/components/schemas/LearningOutcome" />
 
+  - name: location_model
+    x-displayName: Location
+    description: |
+      <SchemaDefinition schemaRef="#/components/schemas/Location" />
+
   - name: membership_model
     x-displayName: Membership
     description: |
@@ -506,6 +511,7 @@ x-tagGroups:
       - learning_component_model
       - learning_component_offering_model
       - learning_component_offering_association_model
+      - location_model
       - test_component_model
       - test_component_offering_model
       - test_component_offering_association_model
@@ -529,6 +535,8 @@ components:
       $ref: schemas/Building.yaml
     LearningComponent:
       $ref: schemas/LearningComponent.yaml
+    Location:
+      $ref: schemas/Location.yaml
     TestComponent:
       $ref: schemas/TestComponent.yaml
     LearningComponentOffering:
