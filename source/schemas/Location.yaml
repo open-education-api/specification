@@ -1,0 +1,187 @@
+type: object
+description: >
+  A general location type that can represent a campus, branch, building,
+  room, desk, a postal address, or just a geolocation. Use `locationType`
+  to indicate the granularity level. Use `locationId` to reference an
+  existing Room or Building entity in the API (expandable to the full
+  object via `?expand=locations`).
+required:
+  - locationType
+properties:
+
+  locationType:
+    type: string
+    enum:
+      - campus
+      - branch
+      - building
+      - room
+      - desk
+      - address
+      - geoLocation
+      - virtual
+    description: >
+      Discriminator indicating the granularity of this location.
+      - `campus`             - A collection of buildings on a single site
+      - `branch_location`    - A named branch or satellite location of an institution
+      - `building`           - A single building, optionally referencing a Building entity
+      - `room`               - A specific room within a building, optionally referencing a Room entity
+      - `service_desk`       - A service desk or counter within a room or building
+      - `address`            - A postal/street address with optional geolocation
+      - `geo_location`       - A geolocation point only, without a civic address
+      - `virtual`            - An online meeting location (e.g. Microsoft Teams, Zoom); use the `url` field
+    example: room
+
+  locationId:
+    type:
+      - string
+      - 'null'
+    format: uuid
+    description: |
+      Reference to an existing Room or Building entity when `locationType`
+      is `room` or `building`.
+      When the client does not request expansion of `locations`, only this identifier is returned.
+      This field is [`expandable`](https://oeapi.eu/v6.0/#/technical/expanding-responses):
+      with `expand=locations` the referenced entity is returned in `room` or `building`.
+    example: 123e4567-e89b-12d3-a456-332114174000
+
+  room:
+    description: |
+      The expanded room object referenced by `locationId`.
+      When the client requests expansion of `locations` and `locationType` is `room`,
+      the full room object MUST be returned here instead of only the identifier.
+      In all other cases this value is `null`.
+    type:
+      - object
+      - 'null'
+    allOf:
+      - $ref: './Room.yaml'
+
+  building:
+    description: |
+      The expanded building object referenced by `locationId`.
+      When the client requests expansion of `locations` and `locationType` is `building`,
+      the full building object MUST be returned here instead of only the identifier.
+      In all other cases this value is `null`.
+    type:
+      - object
+      - 'null'
+    allOf:
+      - $ref: './Building.yaml'
+
+  name:
+    type:
+      - array
+      - 'null'
+    description: Human-readable name of this location.
+    minItems: 1
+    items:
+      $ref: './LanguageTypedString.yaml'
+    example:
+      - language: en-GB
+        value: Beatrix building room 4.54
+
+  description:
+    type:
+      - array
+      - 'null'
+    description: >
+      Additional information about this location, such as directions, access
+      instructions, or context that the name alone does not convey.
+      [The limited implementation of Git Hub Markdown syntax](https://openonderwijsapi.nl/v6.0/#/technical/formatting-text)
+      MAY be used for rich text representation.
+    minItems: 1
+    items:
+      $ref: './LanguageTypedString.yaml'
+    example:
+      - language: en-GB
+        value: Enter via the side entrance on Moreelsepark, third door on the left
+
+  address:
+    description: >
+      Street address of this location, including optional geolocation.
+      Reuses the existing Address schema. Most relevant when `locationType`
+      is `address`, `vestiging`, `building`, or `campus`.
+    oneOf:
+      - $ref: './Address.yaml'
+      - type: 'null'
+
+  geolocation:
+    type:
+      - object
+      - 'null'
+    description: >
+      Geolocation of this location (WGS84 coordinate reference system).
+      Use when a precise point is needed independently of a civic address,
+      for example the entrance of a room or the centroid of a campus.
+    required:
+      - latitude
+      - longitude
+    properties:
+      latitude:
+        type: number
+        format: double
+        description: Latitude in decimal degrees (WGS84)
+        example: 52.088255
+      longitude:
+        type: number
+        format: double
+        description: Longitude in decimal degrees (WGS84)
+        example: 5.106669
+
+  url:
+    type:
+      - string
+      - 'null'
+    format: uri
+    description: >
+      The URL of a virtual meeting location, such as a Microsoft Teams or
+      Zoom meeting link. Only relevant when `locationType` is `virtual`.
+    example: https://teams.microsoft.com/l/meetup-join/example
+
+  floor:
+    type:
+      - string
+      - 'null'
+    description: >
+      The floor on which this location is situated.
+      Relevant when `locationType` is `room` or `balie`.
+    example: '4'
+
+  wing:
+    type:
+      - string
+      - 'null'
+    description: >
+      The wing in which this location is situated.
+      Relevant when `locationType` is `room` or `balie`.
+    example: West
+
+  spatialCode:
+    type:
+      - string
+      - 'null'
+    description: >
+      A code identifying the administrative territorial unit (ATU) in which
+      this location is situated, e.g. a NUTS region code or ISO 3166 country
+      code. Aligns with `elm:spatialCode` in the European Learning Model (ELM LOQ),
+      enabling interoperability with European credential and qualification data.
+    example: NL310
+
+  containedIn:
+    description: >
+      The parent location that contains this one, allowing a hierarchy to be
+      expressed (e.g. desk → room → building → branch → campus).
+      Mirrors the `containedInPlace` relation in schema.org and the spatial
+      aggregation hierarchy in IFC (IfcRelAggregates).
+    oneOf:
+      - $ref: './Location.yaml'
+      - type: 'null'
+
+  ext:
+    description: >
+      Extension point for additional, implementation-specific properties
+      not covered by the core specification.
+    oneOf:
+      - $ref: './Ext.yaml'
+      - type: 'null'

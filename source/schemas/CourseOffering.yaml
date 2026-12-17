@@ -46,9 +46,20 @@ allOf:
         type:
           - array
           - 'null'
-        description: Addresses for this offering
+        description: Addresses for this offering. Deprecated in favour of `locations`.
+        deprecated: true
         items:
           $ref: './Address.yaml'
+      locations:
+        type:
+          - array
+          - 'null'
+        description: >
+          Locations for this offering: campus, branch, building, room, desk, address,
+          geolocation or virtual (e.g. a Teams or Zoom link). Replaces the deprecated
+          `addresses` attributes.
+        items:
+          $ref: './Location.yaml'
       priceInformation:
         type:
           - array

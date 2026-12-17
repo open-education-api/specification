@@ -62,6 +62,7 @@ get:
             - learning_component
             - organisation
             - rooms
+            - locations
   responses:
     '200':
       description: OK

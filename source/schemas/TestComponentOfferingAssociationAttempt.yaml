@@ -58,6 +58,8 @@ properties:
       The identifiers of the rooms for this offering.
       When the client does not request expansion of `rooms`, only these identifiers are returned.
       This field is [`expandable`](https://oeapi.eu/v6.0/#/technical/expanding-responses).
+      **Deprecated:** use `locations` (with `locationId`) instead.
+    deprecated: true
     type:
       - array
       - 'null'
@@ -68,11 +70,23 @@ properties:
       The expanded room objects for this offering. 
       When the client requests expansion of `rooms`, the full expanded room objects MUST be returned here instead of only the identifiers. 
       If no rooms are defined, this value is `null`.
+      **Deprecated:** use `locations` (with `locationId`) instead.
+    deprecated: true
     type:
       - array
       - 'null'
     items:
       $ref: './Room.yaml'
+  locations:
+    type:
+      - array
+      - 'null'
+    description: >
+      Locations for this attempt: campus, branch, building, room, desk, address,
+      geolocation or virtual (e.g. a Teams or Zoom link). Replaces the deprecated
+      `rooms`/`roomIds` attributes.
+    items:
+      $ref: './Location.yaml'
   attendance:
     oneOf:
       - $ref: '../enumerations/attendance.yaml'

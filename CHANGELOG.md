@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Release 6.1 changes
 
+## [6.1-RC.1 (main) Locations added to schema and paths ] - 2026-12-17
+
+### Added
+- Added Locations as an object for OEAPI, also included all references as well as paths
+
 ## [6.1-RC.1 (main) Consumer and Ext objects on Document object ] - 2026-10-21
 
 ### Added

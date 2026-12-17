@@ -206,9 +206,20 @@ properties:
     type:
       - array
       - 'null'
-    description: Addresses for this course
+    description: Addresses for this course. Deprecated in favour of `locations`.
+    deprecated: true
     items:
       $ref: './Address.yaml'
+  locations:
+    type:
+      - array
+      - 'null'
+    description: >
+      Locations for this course: campus, branch, building, room, desk, address,
+      geolocation or virtual (e.g. a Teams or Zoom link). Replaces the deprecated
+      `addresses` attributes.
+    items:
+      $ref: './Location.yaml'
   otherCodes:
     type:
       - array

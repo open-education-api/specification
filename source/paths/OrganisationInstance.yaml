@@ -25,6 +25,7 @@ get:
           enum:
             - parent
             - children
+            - locations
     - $ref: '../parameters/fields.yaml'
     - $ref: '../parameters/consumer.yaml'
   responses:
