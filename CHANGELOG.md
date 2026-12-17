@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Release 6.1 changes
 
+## [6.1-RC.1 (main) CloudEvents webhooks for event-based (M2M) exchange ] - 2026-12-17
+
+### Added
+- Added a `webhooks` section with two webhooks: `eventNotification` (thin and thick events, based on one schema) and `eventFeedback` (feedback from the receiver to the source)
+- Added schemas `NotificationEvent`, `CloudEventEnvelope`, `SourceIdentifier`, `FeedbackEvent`, `FeedbackData` and `FeedbackMessage`
+- Added enumerations `eventType`, `payloadType`, `feedbackType`, `feedbackMessageType` and `feedbackEventType`
+- Added the optional `sequencenumber` attribute for thick events (proposal) and the optional `code` on feedback messages
+- Added error response `ErrorPayloadTooLarge`
+- Added the tag group "Events" with the tags `events` and `feedback`
+
 ## [6.1-RC.1 (main) Consumer and Ext objects on Document object ] - 2026-10-21
 
 ### Added

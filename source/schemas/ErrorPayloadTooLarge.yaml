@@ -1,0 +1,11 @@
+description: Payload too large
+content:
+  application/problem+json:
+    schema:
+      $ref: 'Problem.yaml'
+    example:
+      type: "https://api.example.org/problems/payload-too-large"
+      title: "Payload too large"
+      status: 413
+      detail: "The event is larger than the receiver accepts (64 KB)."
+      instance: "https://api.example.org/events"

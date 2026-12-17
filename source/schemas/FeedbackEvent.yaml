@@ -1,0 +1,34 @@
+description: |
+  Feedback on the processing of an event or entity, sent by the receiver of the events to the feedback endpoint of the source (or
+  intermediary). It flows in the opposite direction of the events.
+
+  `correlationid` and `correlationsource` identify the event the feedback applies to. Both are omitted when the feedback is not about
+  a specific event (for example after a plain GET). `correlationsource` is required when `correlationid` is present.
+allOf:
+  - $ref: './CloudEventEnvelope.yaml'
+  - type: object
+    required:
+      - data
+    properties:
+      type:
+        $ref: '../enumerations/feedbackEventType.yaml'
+      payloadtype:
+        const: thick
+      correlationid:
+        type: string
+        format: uuid
+        description: The id of the event this feedback applies to.
+        example: 0f8fad5b-d9cb-469f-a165-70867728950e
+      correlationsource:
+        $ref: './SourceIdentifier.yaml'
+      data:
+        $ref: './FeedbackData.yaml'
+    if:
+      required:
+        - correlationid
+    then:
+      required:
+        - correlationsource
+    not:
+      required:
+        - dataref

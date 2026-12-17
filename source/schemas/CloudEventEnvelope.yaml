@@ -1,0 +1,42 @@
+type: object
+description: |
+  CloudEvents 1.0 context attributes in JSON format, structured content mode (`application/cloudevents+json`).
+  Extension attributes have lowercase names of `a-z` and `0-9`, at most 20 characters.
+required:
+  - specversion
+  - id
+  - source
+  - type
+  - subject
+  - time
+  - payloadtype
+properties:
+  specversion:
+    type: string
+    description: The CloudEvents version. Always 1.0.
+    const: '1.0'
+    example: '1.0'
+  id:
+    type: string
+    format: uuid
+    description: UUID of this event. Unique per source. Created once and stored, so a redelivery carries the same id.
+    example: 0f8fad5b-d9cb-469f-a165-70867728950e
+  source:
+    $ref: './SourceIdentifier.yaml'
+  type:
+    type: string
+    description: The type of the event. See the concrete event schemas.
+  subject:
+    $ref: './Identifier.yaml'
+  time:
+    type: string
+    description: Moment of occurrence, RFC 3339 in UTC with exactly three decimals (milliseconds).
+    pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$
+    example: '2026-10-06T13:00:00.123Z'
+  datacontenttype:
+    type: string
+    description: Media type of `data`.
+    const: application/json
+    example: application/json
+  payloadtype:
+    $ref: '../enumerations/payloadType.yaml'

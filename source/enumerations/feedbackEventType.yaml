@@ -1,0 +1,12 @@
+type: string
+description: |
+  The type of a feedback event: `eu.oeapi.<resource>.feedbackprovided.v<n>`, with the resource of the event the feedback is about.
+enum:
+  - eu.oeapi.persons.feedbackprovided.v1
+  - eu.oeapi.programmes.feedbackprovided.v1
+  - eu.oeapi.courses.feedbackprovided.v1
+  - eu.oeapi.course-offering-associations.feedbackprovided.v1
+  - eu.oeapi.programme-offering-associations.feedbackprovided.v1
+  - eu.oeapi.learning-component-offering-associations.feedbackprovided.v1
+  - eu.oeapi.test-component-offering-associations.feedbackprovided.v1
+example: eu.oeapi.programmes.feedbackprovided.v1

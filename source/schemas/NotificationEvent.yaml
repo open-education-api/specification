@@ -1,0 +1,219 @@
+description: |
+  An OEAPI event, thin or thick. Thin and thick events are based on this one schema.
+
+  - `payloadtype: thin`: no `data` and no consumer attributes. Signals that the entity changed. The receiver SHOULD fetch the
+    current state. `dataref` is optional.
+  - `payloadtype: thick`: carries the entity in `data`. Requires `oeapiversion`. `consumer` and `consumerversion` say which
+    consumer the data is shaped for. `dataref` MUST NOT be used.
+
+  The entity in `data` follows from the resource in `type`.
+allOf:
+  - $ref: './CloudEventEnvelope.yaml'
+  - type: object
+    properties:
+      type:
+        $ref: '../enumerations/eventType.yaml'
+      dataref:
+        type: string
+        format: uri
+        description: |
+          Optional, thin events only. If it is used it MUST be a resolvable URL: an absolute URL from which the receiver can GET
+          the entity. If it is absent, the receiver builds the URL by other means (configuration). The URL contains no consumer
+          or OEAPI version information. The receiver decides which consumer information to request in the `Accept` header,
+          configured out of band.
+        example: https://sis.example-university.fr/oeapi/v6/programmes/7c9e6679-7425-40de-944b-e07fc1f90ae7
+      oeapiversion:
+        type: string
+        description: |
+          Thick events only. The OEAPI version the data follows. Same value as the `version` parameter of the OEAPI `Accept` header.
+        pattern: ^[0-9]+\.[0-9]+$
+        example: '6.1'
+      consumer:
+        type: string
+        description: |
+          Thick events only. The OEAPI consumer the data is shaped for (the `consumer` parameter of the `Accept` header).
+          Absent means a core message without a consumer block.
+        pattern: ^[a-z0-9-]+$
+        example: rio
+      consumerversion:
+        type: string
+        description: |
+          Thick events only. The version of that consumer definition (the `consumer-version` parameter of the `Accept` header).
+          Required when `consumer` is present.
+        pattern: ^[0-9]+(\.[0-9]+)*$
+        example: '1.0'
+      sequencenumber:
+        type: integer
+        minimum: 0
+        maximum: 2147483647
+        description: |
+          Thick events only, optional. Our own attribute, inspired by the CloudEvents Sequence extension (`sequence`), which it does
+          not reuse because that extension defines a lexicographically ordered string and this attribute is an integer (a JSON number)
+          compared numerically. Scope is the `source`: the position of this event in the ordered stream of events of that source,
+          monotonically increasing. For a given `subject` (and `consumer`) a higher value is newer, so the receiver can ignore an event
+          that arrives after a newer one. Gaps are allowed. The range is that of the CloudEvents Integer type (32-bit signed). Thin
+          events do not need it, since the receiver fetches the current state.
+        example: 42
+      data:
+        type: object
+        additionalProperties: true
+        description: Thick events only. The changed entity as the receiver is entitled to receive it.
+    allOf:
+      - if:
+          required:
+            - payloadtype
+          properties:
+            payloadtype:
+              const: thin
+          additionalProperties: true
+        then:
+          not:
+            anyOf:
+              - required:
+                  - data
+              - required:
+                  - oeapiversion
+              - required:
+                  - consumer
+              - required:
+                  - consumerversion
+              - required:
+                  - sequencenumber
+      - if:
+          required:
+            - payloadtype
+          properties:
+            payloadtype:
+              const: thick
+          additionalProperties: true
+        then:
+          required:
+            - data
+            - oeapiversion
+          not:
+            required:
+              - dataref
+      - if:
+          required:
+            - consumer
+        then:
+          required:
+            - consumerversion
+      - if:
+          required:
+            - consumerversion
+        then:
+          required:
+            - consumer
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.persons\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './Person.yaml'
+          additionalProperties: true
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.programmes\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './Programme.yaml'
+          additionalProperties: true
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.courses\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './Course.yaml'
+          additionalProperties: true
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.course-offering-associations\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './CourseOfferingAssociation.yaml'
+          additionalProperties: true
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.programme-offering-associations\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './ProgrammeOfferingAssociation.yaml'
+          additionalProperties: true
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.learning-component-offering-associations\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './LearningComponentOfferingAssociation.yaml'
+          additionalProperties: true
+      - if:
+          required:
+            - payloadtype
+            - type
+          properties:
+            payloadtype:
+              const: thick
+            type:
+              type: string
+              pattern: ^eu\.oeapi\.test-component-offering-associations\.
+          additionalProperties: true
+        then:
+          properties:
+            data:
+              $ref: './TestComponentOfferingAssociation.yaml'
+          additionalProperties: true

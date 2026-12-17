@@ -1,0 +1,57 @@
+post:
+  summary: Receive a feedback event
+  operationId: receiveFeedbackEvent
+  description: |
+    Sent by the receiver of the events to the feedback endpoint the source system (or an intermediary) registered. It flows in the
+    opposite direction of the events. The feedback endpoint is agreed out of band.
+
+    Feedback reports the processing result of an event or entity: `processed`, `rejected`, `failed` or `status_update`. It lets the
+    source see where events were not accepted and act on it: improve the data, or resend.
+
+    Authentication: the sender authenticates itself at the receiver. OAuth 2.0 client credentials over TLS is expected. As the
+    specification defines no global security, it is not described here.
+  tags:
+    - feedback
+  requestBody:
+    required: true
+    content:
+      application/cloudevents+json:
+        schema:
+          $ref: '../schemas/FeedbackEvent.yaml'
+        example:
+          specversion: '1.0'
+          id: e96d9dd2-58b3-45e1-8d91-30bd31874bf9
+          type: eu.oeapi.programmes.feedbackprovided.v1
+          source: urn:oeapi:source:sampleregistry.eu:registry:prod:1.0
+          subject: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+          correlationid: 0f8fad5b-d9cb-469f-a165-70867728950e
+          correlationsource: urn:oeapi:source:example-university.fr:sis:prod:3.2
+          time: '2026-10-06T13:00:05.250Z'
+          payloadtype: thick
+          data:
+            type: rejected
+            messages:
+              - type: critical
+                code: DESCRIPTION_MISSING
+                content:
+                  - language: en-GB
+                    value: This programme is missing a description
+                  - language: nl
+                    value: Deze opleiding mist een omschrijving
+  responses:
+    '200':
+      description: OK
+    '202':
+      description: Accepted. The event is received for asynchronous processing. This says nothing about the processing result.
+    '400':
+      $ref: '../schemas/ErrorBadRequest.yaml'
+    '401':
+      $ref: '../schemas/ErrorUnauthorized.yaml'
+    '403':
+      $ref: '../schemas/ErrorForbidden.yaml'
+    '413':
+      $ref: '../schemas/ErrorPayloadTooLarge.yaml'
+    '429':
+      $ref: '../schemas/ErrorTooManyRequests.yaml'
+    '500':
+      $ref: '../schemas/ErrorInternalServerError.yaml'

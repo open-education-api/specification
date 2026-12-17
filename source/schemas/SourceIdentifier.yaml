@@ -1,0 +1,20 @@
+type: string
+format: uri
+description: |
+  Identifier of a source system, including its environment and version. It is a URN. It is an identifier, not a locator: it is
+  not meant to resolve to anything.
+
+  Structure: `urn:oeapi:source:<schacHomeOrganization>:<system>:<environment>:<version>`
+
+  - all lowercase, components separated by a single colon
+  - `schacHomeOrganization`: the SCHAC home organization of the institution (lowercase DNS name)
+  - `system`: short token of `a-z`, `0-9` and `-`
+  - `environment`: `dev`, `test`, `acc` or `prod`
+  - `version`: version of the source system (`a-z`, `0-9`, `.` and `-`)
+
+  The identity of a source is the first three components after the prefix. The version is informational, so that an upgrade of the
+  system does not create a new source. Receivers deduplicate and match subscriptions on the identity.
+
+  The prefix `urn:oeapi:` is provisional until the namespace is registered.
+pattern: ^urn:oeapi:source:[a-z0-9.-]+:[a-z0-9-]+:(dev|test|acc|prod):[a-z0-9.-]+$
+example: urn:oeapi:source:example-university.fr:sis:prod:3.2

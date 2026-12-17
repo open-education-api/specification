@@ -1,0 +1,25 @@
+type: string
+description: |
+  The type of an OEAPI event (thin or thick): `eu.oeapi.<resource>.<verb>.v<n>`.
+
+  - `<resource>` is the plural resource name as used in the OEAPI paths
+  - `<verb>` is `updated` or `deleted`
+  - `v<n>` is the version of the event contract. It only changes on breaking changes
+
+  The `eu.oeapi.` types are owned by the OEAPI community.
+enum:
+  - eu.oeapi.persons.updated.v1
+  - eu.oeapi.persons.deleted.v1
+  - eu.oeapi.programmes.updated.v1
+  - eu.oeapi.programmes.deleted.v1
+  - eu.oeapi.courses.updated.v1
+  - eu.oeapi.courses.deleted.v1
+  - eu.oeapi.course-offering-associations.updated.v1
+  - eu.oeapi.course-offering-associations.deleted.v1
+  - eu.oeapi.programme-offering-associations.updated.v1
+  - eu.oeapi.programme-offering-associations.deleted.v1
+  - eu.oeapi.learning-component-offering-associations.updated.v1
+  - eu.oeapi.learning-component-offering-associations.deleted.v1
+  - eu.oeapi.test-component-offering-associations.updated.v1
+  - eu.oeapi.test-component-offering-associations.deleted.v1
+example: eu.oeapi.programmes.updated.v1

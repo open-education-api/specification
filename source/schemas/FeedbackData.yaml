@@ -1,0 +1,52 @@
+type: object
+description: The result of the processing of an event.
+required:
+  - type
+properties:
+  type:
+    $ref: '../enumerations/feedbackType.yaml'
+  messages:
+    type: array
+    description: |
+      Messages. At least one is required for `status_update` and `rejected`. The first is then the main reason.
+      `critical` messages only occur in `failed` and `rejected` feedback.
+    items:
+      $ref: './FeedbackMessage.yaml'
+allOf:
+  - if:
+      required:
+        - type
+      properties:
+        type:
+          enum:
+            - status_update
+            - rejected
+      additionalProperties: true
+    then:
+      required:
+        - messages
+      properties:
+        messages:
+          type: array
+          minItems: 1
+      additionalProperties: true
+  - if:
+      required:
+        - type
+      properties:
+        type:
+          enum:
+            - status_update
+            - processed
+      additionalProperties: true
+    then:
+      properties:
+        messages:
+          items:
+            properties:
+              type:
+                enum:
+                  - warning
+                  - tracing
+            additionalProperties: true
+      additionalProperties: true

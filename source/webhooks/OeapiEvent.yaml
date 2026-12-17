@@ -1,0 +1,79 @@
+post:
+  summary: Receive a thin or thick event
+  operationId: receiveOeapiEvent
+  description: |
+    Sent by the source system (or an intermediary) to the webhook the receiver registered. The URL, the event types and the
+    credentials are agreed out of band and are not part of this specification.
+
+    Thin and thick events are based on the same schema and delivered to the same webhook. `payloadtype` tells which one it is.
+
+    - A thin event signals that an entity changed. The receiver deduplicates on the identity of `source` and `id`, and fetches the
+      entity (see `dataref`). Thin events carry no consumer information. The receiver decides which consumer information to
+      request in the `Accept` header, configured out of band.
+    - A thick event carries the entity in `data`, shaped for the consumer named in `consumer`.
+
+    The sender retries on timeouts, 429 and 5xx with the same `id` (at-least-once delivery).
+
+    Authentication: the sender authenticates itself at the receiver. OAuth 2.0 client credentials over TLS is expected. As the
+    specification defines no global security, it is not described here.
+  tags:
+    - events
+  requestBody:
+    required: true
+    content:
+      application/cloudevents+json:
+        schema:
+          $ref: '../schemas/OeapiCloudEvent.yaml'
+        examples:
+          thin:
+            summary: Thin event (no data)
+            value:
+              specversion: '1.0'
+              id: 0f8fad5b-d9cb-469f-a165-70867728950e
+              source: urn:oeapi:source:example-university.fr:sis:prod:3.2
+              type: eu.oeapi.programmes.updated.v1
+              subject: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              time: '2026-10-06T13:00:00.123Z'
+              payloadtype: thin
+              dataref: https://sis.example-university.fr/oeapi/v6/programmes/7c9e6679-7425-40de-944b-e07fc1f90ae7
+          thick:
+            summary: Thick event for the consumer rio
+            value:
+              specversion: '1.0'
+              id: c9bf9e57-1685-4c89-bafb-ff5af830be8a
+              source: urn:oeapi:source:example-university.fr:sis:prod:3.2
+              type: eu.oeapi.programmes.updated.v1
+              subject: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              time: '2026-10-06T13:00:00.123Z'
+              payloadtype: thick
+              consumer: rio
+              consumerversion: '1.0'
+              oeapiversion: '6.1'
+              sequence: '42'
+              datacontenttype: application/json
+              data:
+                programmeId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+                programmeType: programme
+                primaryCode:
+                  codeType: identifier
+                  code: 1234qwe12
+                name:
+                  - language: en-GB
+                    value: Biology
+  responses:
+    '200':
+      description: OK
+    '202':
+      description: Accepted. The event is received for asynchronous processing. This says nothing about the processing result.
+    '400':
+      $ref: '../schemas/ErrorBadRequest.yaml'
+    '401':
+      $ref: '../schemas/ErrorUnauthorized.yaml'
+    '403':
+      $ref: '../schemas/ErrorForbidden.yaml'
+    '413':
+      $ref: '../schemas/ErrorPayloadTooLarge.yaml'
+    '429':
+      $ref: '../schemas/ErrorTooManyRequests.yaml'
+    '500':
+      $ref: '../schemas/ErrorInternalServerError.yaml'

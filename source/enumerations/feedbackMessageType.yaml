@@ -1,0 +1,8 @@
+type: string
+description: |
+  The severity of a feedback message. `critical` only occurs in `failed` and `rejected` feedback.
+enum:
+  - critical
+  - warning
+  - tracing
+example: warning

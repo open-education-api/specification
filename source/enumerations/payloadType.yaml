@@ -1,0 +1,10 @@
+type: string
+description: |
+  Whether an event is thin or thick. This is an OEAPI extension attribute (`payloadtype`).
+
+  - thin: no `data`. Signals that the entity changed. The receiver SHOULD fetch the current state
+  - thick: carries the entity in `data`
+enum:
+  - thin
+  - thick
+example: thin

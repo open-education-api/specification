@@ -1,0 +1,20 @@
+type: object
+description: A feedback message with its severity and localised content.
+required:
+  - type
+  - content
+properties:
+  type:
+    $ref: '../enumerations/feedbackMessageType.yaml'
+  code:
+    type: string
+    description: |
+      A machine-readable code, usable for automatic processing of this message.
+      Value and meaning of code is defined by the system creating this feedback message.
+    example: DESCRIPTION_FIELD_TOO_LONG
+  content:
+    type: array
+    description: Localised message strings, human-readable. MUST NOT contain personal data.
+    minItems: 1
+    items:
+      $ref: './LanguageTypedString.yaml'

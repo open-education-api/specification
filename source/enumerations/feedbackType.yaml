@@ -1,0 +1,14 @@
+type: string
+description: |
+  The type of feedback on an event:
+
+  - status_update: a non-final state. Technical progress of the processing
+  - rejected: the event was rejected because it did not comply with technical or functional requirements. Final
+  - failed: the event could not be processed, but was not rejected. Retrying the same event might work. Final
+  - processed: the event was processed. May contain non-critical warnings. Final
+enum:
+  - status_update
+  - rejected
+  - failed
+  - processed
+example: rejected

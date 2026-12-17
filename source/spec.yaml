@@ -193,7 +193,6 @@ tags:
       The Open Education API contains a set of predefined objects that are related to one another. 
       All objects listed below, and the relations between them are shown in the model at the top of this page. 
 
-
   - name: document_model
     x-displayName: Document
     description: |
@@ -201,6 +200,23 @@ tags:
 
   - name: documents
     description: The API for accessing and retrieving document resources.
+
+  - name: events
+    description: |
+      The events API describes the CloudEvents that a source system (or an intermediary) sends to a webhook that the receiver
+      registered. Thin and thick events are based on the same schema and are delivered to the same webhook. The URL of the
+      webhook, the event types and the credentials are agreed out of band and are not part of this specification.
+
+  - name: feedback
+    description: |
+      The feedback API describes the feedback events that the receiver of events sends back to the feedback endpoint of the
+      source (or intermediary). Feedback reports the processing result of an event, so that the source can see where events were
+      not accepted, improve the data or resend.
+
+  - name: feedback_event_model
+    x-displayName: FeedbackEvent
+    description: |
+      <SchemaDefinition schemaRef="#/components/schemas/FeedbackEvent" />
 
   - name: group_model
     x-displayName: Group
@@ -271,6 +287,11 @@ tags:
 
   - name: news
     description: This path is no longer supported.
+
+  - name: notification_event_model
+    x-displayName: NotificationEvent
+    description: |
+      <SchemaDefinition schemaRef="#/components/schemas/NotificationEvent" />
 
   - name: organisation_model
     x-displayName: Organisation
@@ -492,6 +513,12 @@ x-tagGroups:
       - test component offerings
       - test component offering associations
       - test component offering association attempts
+
+  - name: Events
+    tags:
+      - events
+      - feedback
+
   - name: Models
     tags:
       - data_model
@@ -503,6 +530,7 @@ x-tagGroups:
       - course_offering_model
       - course_offering_association_model
       - document_model
+      - feedback_event_model
       - learning_component_model
       - learning_component_offering_model
       - learning_component_offering_association_model
@@ -511,7 +539,8 @@ x-tagGroups:
       - test_component_offering_association_model
       - test_component_offering_association_attempt_model
       - group_model
-      - membership_model
+      - membership_model 
+      - notification_event_model
       - organisation_model
       - person_model
       - programme_model
@@ -565,6 +594,11 @@ components:
       $ref: schemas/ProgrammeOfferingAssociation.yaml
     TestComponentOfferingAssociationAttempt:
       $ref: schemas/TestComponentOfferingAssociationAttempt.yaml
+        NotificationEvent:
+      $ref: schemas/NotificationEvent.yaml
+    FeedbackEvent:
+      $ref: schemas/FeedbackEvent.yaml
+
 paths: 
   /:
     $ref: paths/Service.yaml
@@ -749,3 +783,8 @@ paths:
   # /associations/me:
   #   $ref: paths/AssociationInstanceMe.yaml
   
+webhooks:
+  eventNotification:
+    $ref: webhooks/EventNotification.yaml
+  eventFeedback:
+    $ref: webhooks/EventFeedback.yaml  
