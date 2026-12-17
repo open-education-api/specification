@@ -1,6 +1,6 @@
 post:
   summary: Receive a feedback event
-  operationId: receiveFeedbackEvent
+  operationId: receiveEventFeedback
   description: |
     Sent by the receiver of the events to the feedback endpoint the source system (or an intermediary) registered. It flows in the
     opposite direction of the events. The feedback endpoint is agreed out of band.

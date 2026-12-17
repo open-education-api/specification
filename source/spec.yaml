@@ -594,7 +594,7 @@ components:
       $ref: schemas/ProgrammeOfferingAssociation.yaml
     TestComponentOfferingAssociationAttempt:
       $ref: schemas/TestComponentOfferingAssociationAttempt.yaml
-        NotificationEvent:
+    NotificationEvent:
       $ref: schemas/NotificationEvent.yaml
     FeedbackEvent:
       $ref: schemas/FeedbackEvent.yaml

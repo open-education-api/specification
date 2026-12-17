@@ -1,6 +1,6 @@
 post:
   summary: Receive a thin or thick event
-  operationId: receiveOeapiEvent
+  operationId: receiveEventNotification
   description: |
     Sent by the source system (or an intermediary) to the webhook the receiver registered. The URL, the event types and the
     credentials are agreed out of band and are not part of this specification.
@@ -23,7 +23,7 @@ post:
     content:
       application/cloudevents+json:
         schema:
-          $ref: '../schemas/OeapiCloudEvent.yaml'
+          $ref: '../schemas/NotificationEvent.yaml'
         examples:
           thin:
             summary: Thin event (no data)
@@ -49,7 +49,7 @@ post:
               consumer: rio
               consumerversion: '1.0'
               oeapiversion: '6.1'
-              sequence: '42'
+              sequencenumber: 42
               datacontenttype: application/json
               data:
                 programmeId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
