@@ -26,6 +26,7 @@ get:
             - person
             - test_component_offering
             - rooms
+            - locations
     - $ref: '../parameters/fields.yaml'
     - $ref: '../parameters/consumer.yaml'
   responses:
