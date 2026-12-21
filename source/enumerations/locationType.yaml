@@ -1,0 +1,25 @@
+type: string
+description: |
+  Discriminator indicating the granularity of this location.
+  - `campus`             - A collection of buildings on a single site
+  - `branch_location`    - A named branch or satellite location of an institution
+  - `building`           - A single building, optionally referencing a Building entity
+  - `wing`               - A wing of a building, optionally referencing the wing of a Building entity
+  - `floor`              - A floor, optionally referencing a floor of a Building entity
+  - `room`               - A specific room within a building, optionally referencing a Room entity
+  - `service_desk`       - A service desk or counter within a room or building
+  - `address`            - A postal/street address with optional geolocation
+  - `geo_location`       - A geolocation point only, without a civic address
+  - `virtual`            - An online meeting location (e.g. Microsoft Teams, Zoom); use the `url` field
+x-oeapi-extensible-enum:
+  - campus
+  - branch
+  - building
+  - wing
+  - floor
+  - room
+  - service_desk
+  - address
+  - geoLocation
+  - virtual
+example: room

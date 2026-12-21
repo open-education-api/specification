@@ -8,30 +8,8 @@ description: >
 required:
   - locationType
 properties:
-
   locationType:
-    type: string
-    enum:
-      - campus
-      - branch
-      - building
-      - room
-      - desk
-      - address
-      - geoLocation
-      - virtual
-    description: >
-      Discriminator indicating the granularity of this location.
-      - `campus`             - A collection of buildings on a single site
-      - `branch_location`    - A named branch or satellite location of an institution
-      - `building`           - A single building, optionally referencing a Building entity
-      - `room`               - A specific room within a building, optionally referencing a Room entity
-      - `service_desk`       - A service desk or counter within a room or building
-      - `address`            - A postal/street address with optional geolocation
-      - `geo_location`       - A geolocation point only, without a civic address
-      - `virtual`            - An online meeting location (e.g. Microsoft Teams, Zoom); use the `url` field
-    example: room
-
+    $ref: '../enumerations/locationType.yaml'
   locationId:
     type:
       - string
@@ -44,7 +22,19 @@ properties:
       This field is [`expandable`](https://oeapi.eu/v6.0/#/technical/expanding-responses):
       with `expand=locations` the referenced entity is returned in `room` or `building`.
     example: 123e4567-e89b-12d3-a456-332114174000
-
+  primaryCode:
+    description: |
+      The primary human readable identifier for this Location.  
+      The is could be a combined key for example
+        - M for Main building: The first character of the building
+        - E for East wing: The firts character of the wing.
+        - 2 for seconnd floor: the number of the floor 
+        - 34 for room number: The specific characters for that room 
+        This is often the source identifier as defined by the institution. 
+    $ref: './IdentifierEntry.yaml'
+    example:
+      codeType: identifier
+      code: 'M.E.2.34'
   room:
     description: |
       The expanded room object referenced by `locationId`.
@@ -56,7 +46,6 @@ properties:
       - 'null'
     allOf:
       - $ref: './Room.yaml'
-
   building:
     description: |
       The expanded building object referenced by `locationId`.
@@ -138,24 +127,6 @@ properties:
       The URL of a virtual meeting location, such as a Microsoft Teams or
       Zoom meeting link. Only relevant when `locationType` is `virtual`.
     example: https://teams.microsoft.com/l/meetup-join/example
-
-  floor:
-    type:
-      - string
-      - 'null'
-    description: >
-      The floor on which this location is situated.
-      Relevant when `locationType` is `room` or `balie`.
-    example: '4'
-
-  wing:
-    type:
-      - string
-      - 'null'
-    description: >
-      The wing in which this location is situated.
-      Relevant when `locationType` is `room` or `balie`.
-    example: West
 
   spatialCode:
     type:
