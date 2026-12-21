@@ -13,7 +13,7 @@ description: |
   - Consumers or working groups that wish to apply specific filtering mechanisms are encouraged to do so using 
     this approach for the sake of consistency across implementations.
 
-enum:
+x-ooapi-extensible-enum:
   - empty
   - not_empty
   - empty_array

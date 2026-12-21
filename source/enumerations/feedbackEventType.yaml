@@ -1,7 +1,7 @@
 type: string
 description: |
   The type of a feedback event: `eu.oeapi.<resource>.feedbackprovided.v<n>`, with the resource of the event the feedback is about.
-enum:
+x-ooapi-extensible-enum:
   - eu.oeapi.persons.feedbackprovided.v1
   - eu.oeapi.programmes.feedbackprovided.v1
   - eu.oeapi.courses.feedbackprovided.v1

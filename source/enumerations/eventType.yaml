@@ -7,13 +7,17 @@ description: |
   - `v<n>` is the version of the event contract. It only changes on breaking changes
 
   The `eu.oeapi.` types are owned by the OEAPI community.
-enum:
+x-ooapi-extensible-enum:
   - eu.oeapi.persons.updated.v1
   - eu.oeapi.persons.deleted.v1
   - eu.oeapi.programmes.updated.v1
   - eu.oeapi.programmes.deleted.v1
+  - eu.oeapi.programme-offerings.updated.v1
+  - eu.oeapi.programme-offerings.deleted.v1
   - eu.oeapi.courses.updated.v1
   - eu.oeapi.courses.deleted.v1
+  - eu.oeapi.course-offerings.updated.v1
+  - eu.oeapi.course-offerings.deleted.v1  
   - eu.oeapi.course-offering-associations.updated.v1
   - eu.oeapi.course-offering-associations.deleted.v1
   - eu.oeapi.programme-offering-associations.updated.v1
