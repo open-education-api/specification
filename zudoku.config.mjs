@@ -6,18 +6,13 @@ export default {
   }, 
   basePath: process.env.ZUDOKU_PUBLIC_BASEPATH ?? "/specification/unreleased",
   prerender: false,
-  redirects: [
-    { from: "/", to: "/index/" },
-    { from: "/index", to: "/index/" }
-  ],
 
   docs: {
-    home: "/index",
     files: ["*.mdx"]
   },
   navigation: [
     { type: "link", to: "https://oeapi.eu", label: "Back" },
-    { type: "link", to: "index", label: "Home" },
+    { type: "doc", file: "index.mdx", path: "/", label: "Home" },
     { type: "link", to: "api", label: "API Reference" }
   ],
   apis: {
@@ -102,11 +97,6 @@ ul:has(> a[data-anchor^="zudoku-model-for-"]:only-child) {
    Keep the actual schema/properties block (frame-panel) intact. */
 .grid:has(h2[id^="zudoku-model-for-"])
   div[data-slot="frame"] > div.flex.flex-col.text-muted-foreground {
-  display: none !important;
-}
-/* Verberg chevron voor tags die eindigen op -model */
-a[href$="-model"] > div > button,
-a[href$="-model/"] > div > button {
   display: none !important;
 }
 

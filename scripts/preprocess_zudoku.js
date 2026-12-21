@@ -428,7 +428,6 @@ function injectModelOperations(spec) {
       tags: [tagName],
       summary: `Zudoku model for ${display}`,
       description: 'Documentation only. Injected so Zudoku renders this model schema.',
-      'x-internal': true,
       responses: {
         '200': {
           description: 'OK',
@@ -494,8 +493,8 @@ function markTagsWithOnlyInjected(spec) {
     if (!t || typeof t !== 'object' || !t.name) continue;
     const stats = tagStats.get(t.name);
     if (stats && stats.real === 0 && stats.injected > 0) {
-      // Voeg custom property toe voor CSS matching
-      t['x-zudoku-hide-chevron'] = true;
+      // Disable the toggle for tags with only injected operations
+      t['x-zudoku-collapsible'] = false;
       marked++;
     }
   }
@@ -626,7 +625,6 @@ function preprocessForZudoku(inputFile, outputFile) {
       tags: [tag],
       summary: `Zudoku placeholder for tag ${tag}`,
       description: 'Documentation only. Injected so Zudoku shows this tag in navigation.',
-      'x-internal': true,
       responses: {
         '204': { description: 'No content' }
       }

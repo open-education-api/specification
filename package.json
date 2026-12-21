@@ -1,20 +1,21 @@
 {
   "name": "oeapi",
-  "version": "1.0.0",
-  "description": "",
-  "main": "zudoku.config.js",
-  "devDependencies": {
-    "zudoku": "^0.69.3"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
   "type": "module",
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "description": "Open Education API specification",
+  "scripts": {
+    "build": "ZUDOKU_PUBLIC_BASEPATH=/specification/unreleased node scripts/build_oeapi.js \"${SPECIFICATION:-source/spec.yaml}\" oeapi.json oeapi.yaml oeapi.zudoku.json",
+    "lint": "node scripts/lint_oeapi.js",
+    "lint:redocly": "node scripts/lint_oeapi.js redocly",
+    "lint:vacuum": "node scripts/lint_oeapi.js vacuum",
+    "lint:speakeasy": "node scripts/lint_oeapi.js speakeasy"
+  },
+  "devDependencies": {
+    "@quobix/vacuum": "latest",
+    "@redocly/cli": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "yaml": "latest",
+    "zudoku": "latest"
   }
 }

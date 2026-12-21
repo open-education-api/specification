@@ -14,11 +14,12 @@ function run(cmd, args, env = {}) {
   if (r.status !== 0) process.exit(r.status);
 }
 
-const [spec, json, yaml, zudokujson, webpad] = process.argv.slice(2);
+const [spec, json, yaml, zudokujson, webpad = process.env.ZUDOKU_PUBLIC_BASEPATH] =
+  process.argv.slice(2);
 
-if (!spec || !json || !yaml || !zudokujson || !webpad) {
+if (!spec || !json || !yaml || !zudokujson) {
   console.error(
-    "Usage: node build_oeapi.js <spec:source/spec.yaml> <json:oeapi.json> <yaml:oeapi.yaml> <zudokujson:oeapi.zudoku.json> <webpad:/specification/unreleased>"
+    "Usage: node build_oeapi.js <spec:source/spec.yaml> <json:oeapi.json> <yaml:oeapi.yaml> <zudokujson:oeapi.zudoku.json> [webpad]"
   );
   process.exit(1);
 }
@@ -86,7 +87,6 @@ if (errors.length) {
 }
 
 // bundle specification
-run("npm", ["i", "-g", "@redocly/cli@latest"]);
 run("redocly", ["bundle", spec, "-o", versionedJson]);
 run("redocly", ["bundle", spec, "-o", versionedYaml]);
 
@@ -95,5 +95,4 @@ const preprocessZudoku = fileURLToPath(new URL("./preprocess_zudoku.js", import.
 run("node", [preprocessZudoku, versionedJson, zudokujson]);
 
 // build zudoku static website
-run("npm", ["i", "zudoku", "react", "react-dom"]);
-run("npx", ["zudoku", "build"], { ZUDOKU_PUBLIC_BASEPATH: webpad, NODE_OPTIONS: "--no-webstorage" });
+run("zudoku", ["build"], { ZUDOKU_PUBLIC_BASEPATH: webpad, NODE_OPTIONS: "--no-webstorage" });

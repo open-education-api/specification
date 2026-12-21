@@ -101,7 +101,8 @@ jobs:
       - name: Build (bundle + docs)
         run: |
           set -euo pipefail
-          node scripts/build_oeapi.js "$SPECIFICATION" oeapi.json oeapi.yaml oeapi.zudoku.json "/$SITE_PATH"
+          npm install
+          npm run build -- "/$SITE_PATH"
           SPEC_VERSION="$(node -e '
             const fs = require("node:fs");
             const source = fs.readFileSync(process.env.SPECIFICATION, "utf8");
