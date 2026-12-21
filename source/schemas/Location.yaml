@@ -35,6 +35,13 @@ properties:
     example:
       codeType: identifier
       code: 'M.E.2.34'
+  otherCodes:
+    type:
+      - array
+      - 'null'
+    description: An array of additional human readable codes/identifiers for the entity being described.
+    items:
+      $ref: './IdentifierEntry.yaml'
   room:
     description: |
       The expanded room object referenced by `locationId`.
