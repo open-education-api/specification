@@ -376,26 +376,27 @@ tags:
 
       **Endpoints:**
       - `GET /programmes/{programmeId}/programme-rules` — returns the complete
-        rule tree (root node with nested `parts[]` and child `rules[]`).
+        rule tree(s) (node with nested `programmeParts[]` and children[] (programmeRules)).
       - `GET /programme-rules/{programmeRuleId}` — returns a single rule node
-        with its immediate `parts[]` (ProgrammePart leaves) and child `rules[]`.
+        with its immediate `programmeParts[]` (ProgrammePart leaves) and children (programmeRules).
 
-      **Model structure (v2.0):**
+      **Model structure:**
 
       A `ProgrammeRule` is an interior node. It carries:
       - `directChildrenRule` — a `RuleRangeDef` that applies **locally** to the
         immediate children/parts of this node (mode: all | range; optional min/max).
-      - `allChildrenRules` — a list of `RuleConstraint` entries that apply to the
+      - `allChildrenRules` — a list of `constraints` that SHOULD be testes against for the 
         **entire subtree** rooted at this node (each with a mandatory unit + mode/min/max).
-      - `role` *(optional)* — display hint for portals and adviser tooling
+      - `programmeRuleType` *(optional)* — display hint for portals and adviser tooling
         (compulsory | restrictedChoice | elective | freeElective | specialisation).
 
       `ProgrammePart` is a terminal leaf node. It is **always embedded** in a
-      `ProgrammeRule` response via the `parts[]` array; it has no standalone
+      `ProgrammeRule` response via the `programmeParts[]` array; it has no standalone
       API endpoint.
 
       The root node has `programmeId` set. Rule evaluation is fully determined
-      by `selection` and `constraints`; the `role` field carries no evaluation
+      by `allChildrenRules` for the complete sub-tree and `allChildrenRules` for the 
+      amount of choices at a the next lower tier; the `programmeRuleType` field carries no evaluation
       semantics.
 
   - name: programme_model
@@ -418,11 +419,11 @@ tags:
     x-displayName: ProgrammePart
     description: |
       A **terminal leaf** in the curriculum rule tree. A `ProgrammePart` references
-      exactly one OOAPI v6 object — a `Course`, a `Programme`, a `LearningOutcome`,
+      exactly one OEAPI v6 object — a `Course`, a `Programme`, a `LearningOutcome`,
       or an anonymous ECTS credit block — determined by the `leafType` discriminator.
 
       `ProgrammePart` is always owned by a `ProgrammeRule` leaf node (one that has
-      `parts[]` set and `children: null`). It carries numeric `attributes` (ects, sbu,
+      `programmeParts[]` set and `children: null`). It carries numeric `attributes` (ects, sbu,
       contactHours, level, and custom `x-*` keys) that feed the subtree-wide
       `allChildrenRules` evaluation of ancestor nodes.
 
@@ -446,10 +447,10 @@ tags:
         leaves in the subtree below this node.
 
       A node holds either `children[]` (pointing to child `ProgrammeRule` nodes)
-      or `parts[]` (pointing to `ProgrammePart` leaves) — never both simultaneously.
+      or `programmeParts[]` (pointing to `ProgrammePart` leaves) — never both simultaneously.
       The root node additionally carries `programmeId` and has `parentRuleId: null`.
 
-      The optional `role` field (extensible enum) provides a display hint for
+      The optional `programmeRuleType` field (extensible enum) provides a display hint for
       student portals and adviser tooling: `compulsory`, `restrictedChoice`,
       `elective`, `freeElective`, or `specialisation`. It carries no evaluation
       semantics — structure is fully determined by `selection` and `constraints`.

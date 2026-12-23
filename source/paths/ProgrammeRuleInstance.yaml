@@ -1,5 +1,5 @@
 get:
-  summary: GET /programme-rule/{programmeRuleId}
+  summary: GET /programmeRule/{programmeRuleId}
   operationId: listProgrammeRulesById
   description: Get a single programmeRule.
   tags:
@@ -52,7 +52,7 @@ get:
                   - language: en-GB
                     value: A one-year programme of 60 ECTS combining core courses, electives, and a minor.
                 displayOrder: 0
-                role: compulsory
+                programmeRuleType: compulsory
                 directChildrenRule:
                   mode: all
                 allChildrenRules:
@@ -60,7 +60,7 @@ get:
                     mode: range
                     min: 60
                     max: 60
-                programme-parts: null
+                programmeParts: null
                 children:
 
                   # ── Mandatory courses — 18 ECTS ──────────────────────────────────────────
@@ -78,7 +78,7 @@ get:
                       - language: en-GB
                         value: All three courses are compulsory (18 ECTS).
                     displayOrder: 0
-                    role: compulsory
+                    programmeRuleType: compulsory
                     directChildrenRule:
                       mode: all
                     allChildrenRules:
@@ -87,9 +87,9 @@ get:
                         min: 18
                         max: 18
                     children: null
-                    programme-parts:
+                    programmeParts:
                       - programmePartId: 20000000-0000-0000-0000-000000000001
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000001
                         programmeId: null
                         learningOutcomeId: null
@@ -104,7 +104,7 @@ get:
                           - language: en-GB
                             value: Course A
                       - programmePartId: 20000000-0000-0000-0000-000000000002
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000002
                         programmeId: null
                         learningOutcomeId: null
@@ -119,7 +119,7 @@ get:
                           - language: en-GB
                             value: Course B
                       - programmePartId: 20000000-0000-0000-0000-000000000003
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000003
                         programmeId: null
                         learningOutcomeId: null
@@ -149,7 +149,7 @@ get:
                       - language: en-GB
                         value: Choose at least 2 courses worth at least 12 ECTS in total.
                     displayOrder: 1
-                    role: elective
+                    programmeRuleType: elective
                     directChildrenRule:
                       mode: range
                       min: 2
@@ -158,9 +158,9 @@ get:
                         mode: range
                         min: 12
                     children: null
-                    programme-parts:
+                    programmeParts:
                       - programmePartId: 20000000-0000-0000-0000-000000000004
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000004
                         programmeId: null
                         learningOutcomeId: null
@@ -175,7 +175,7 @@ get:
                           - language: en-GB
                             value: Course D
                       - programmePartId: 20000000-0000-0000-0000-000000000005
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000005
                         programmeId: null
                         learningOutcomeId: null
@@ -190,7 +190,7 @@ get:
                           - language: en-GB
                             value: Course E
                       - programmePartId: 20000000-0000-0000-0000-000000000006
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000006
                         programmeId: null
                         learningOutcomeId: null
@@ -205,7 +205,7 @@ get:
                           - language: en-GB
                             value: Course F
                       - programmePartId: 20000000-0000-0000-0000-000000000007
-                        leafType: course
+                        programmePartType: course
                         courseId: 30000000-0000-0000-0000-000000000007
                         programmeId: null
                         learningOutcomeId: null
@@ -235,7 +235,7 @@ get:
                       - language: en-GB
                         value: Select exactly one minor programme (30 ECTS).
                     displayOrder: 2
-                    role: restrictedChoice
+                    programmeRuleType: restrictedChoice
                     directChildrenRule:
                       mode: range
                       min: 1
@@ -246,9 +246,9 @@ get:
                         min: 30
                         max: 30
                     children: null
-                    programme-parts:
+                    programmeParts:
                       - programmePartId: 20000000-0000-0000-0000-000000000008
-                        leafType: programme
+                        programmePartType: programme
                         courseId: null
                         programmeId: 10000000-0000-0000-0000-000000000002
                         learningOutcomeId: null
@@ -262,7 +262,7 @@ get:
                           - language: en-GB
                             value: Minor Artificial Intelligence
                       - programmePartId: 20000000-0000-0000-0000-000000000009
-                        leafType: programme
+                        programmePartType: programme
                         courseId: null
                         programmeId: 10000000-0000-0000-0000-000000000003
                         learningOutcomeId: null
@@ -276,7 +276,7 @@ get:
                           - language: en-GB
                             value: Minor Data Engineering
                       - programmePartId: 20000000-0000-0000-0000-000000000010
-                        leafType: programme
+                        programmePartType: programme
                         courseId: null
                         programmeId: 10000000-0000-0000-0000-000000000004
                         learningOutcomeId: null

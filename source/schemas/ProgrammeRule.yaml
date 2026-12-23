@@ -63,6 +63,27 @@ properties:
       Null on all non-root nodes.
     example: 550e8400-e29b-41d4-a716-446655440000
 
+  primaryCode:
+    description: |
+      The primary human readable identifier for this Programme rule.
+    $ref: './IdentifierEntry.yaml'
+    example:
+      codeType: identifier
+      code: 'RY2'
+  otherCodes:
+    type:
+      - array
+      - 'null'
+    description: An array of additional human readable codes/identifiers for the entity being described.
+    items:
+      $ref: './IdentifierEntry.yaml'
+  abbreviation:
+    type:
+      - string
+      - 'null'
+    description: The abbreviation of this programme
+    maxLength: 256
+    example: BIOY2
   # ── Display ───────────────────────────────────────────────────────────────
   name:
     description: |
@@ -105,7 +126,7 @@ properties:
   directChildrenRule:
     description: |
       Cardinality rule applied to the immediate children of this node —
-      either the `programme-parts[]` leaves (leaf node) or the `children[]`
+      either the `programmeParts[]` leaves (a leaf node) or the `children[]`
       sub-rules (grouping/root node). Determines how many the student must
       pick from this level only.
     $ref: './RuleRangeDef.yaml'
@@ -134,7 +155,7 @@ properties:
         min: 1680
 
   # ── Structure ─────────────────────────────────────────────────────────────
-  programme-parts:
+  programmeParts:
     description: |
       Terminal parts of this node. Non-null on leaf nodes; null on
       grouping and root nodes. Mutually exclusive with `children[]`.
@@ -147,35 +168,24 @@ properties:
   children:
     description: |
       Child rule nodes. Non-null on grouping and root nodes; null on
-      leaf nodes. Mutually exclusive with `programme-parts[]`.
-      Recursive — each child may itself have `children[]` or `programme-parts[]`.
+      nodes with only ProgrammeParts (leafs). Mutually exclusive with `programmeParts[]`.
+      Recursive — each child may itself have `children[]` or `programmeParts[]`.
     type:
       - array
       - "null"
     items:
       $ref: './ProgrammeRule.yaml'
 
-  # ── Role (display hint) ───────────────────────────────────────────────────
-  role:
-    type: string
-    description: |
-      The curricular role of this rule node. Used for display and adviser
-      tooling. Carries no evaluation semantics — structural behaviour is
-      fully determined by `directChildrenRule` and `allChildrenRules`.
+  # ── Typeole (display hint) ───────────────────────────────────────────────────
+  programmeRuleType:
+    $ref: '../enumerations/programmeRuleType.yaml'
 
-      - `compulsory`       — the student must complete all items in this node.
-      - `restrictedChoice` — the student chooses from a defined list of items.
-      - `elective`         — the student chooses freely within a defined pool.
-      - `freeElective`     — the student has unconstrained choice up to a credit
-                             target (Dutch: profileringsruimte).
-      - `specialisation`   — the node represents a coherent specialisation track;
-                             typically only one specialisation is chosen per programme.
-
-      This is an *extensible enumeration*. Use the `x-` prefix for custom values.
-    x-ooapi-extensible-enum:
-      - compulsory
-      - restrictedChoice
-      - elective
-      - freeElective
-      - specialisation
-    example: restrictedChoice
+  # ── Extensionmechanisms  ──────────────────────────────────────────────────    
+  consumer:
+    oneOf:
+      - $ref: './Consumer.yaml'
+      - type: 'null'
+  ext:
+    oneOf:
+      - $ref: './Ext.yaml'
+      - type: 'null'

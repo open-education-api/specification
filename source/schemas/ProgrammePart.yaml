@@ -1,29 +1,29 @@
 description: |
   A terminal part (leaf) in a `ProgrammeRule` node. References exactly one
   OOAPI v6 object — a `Course`, a `Programme`, a `LearningOutcome`, or an
-  anonymous ECTS credit block — determined by `leafType`.
+  anonymous ECTS credit block — determined by `programmePartType`.
 
-  **Discriminator: `leafType`**
+  **Discriminator: `programmePartType`**
 
-  | leafType          | Required FK field   | OOAPI endpoint                               | Constraint evaluation    |
+  | programmePartType | Required FK field   | OOAPI endpoint                               | Constraint evaluation    |
   |-------------------|---------------------|----------------------------------------------|--------------------------|
   | `course`          | `courseId`          | `/courses/{courseId}`                        | contributes `attributes` |
   | `programme`       | `programmeId`       | `/programmes/{programmeId}`                  | contributes `attributes` |
   | `ects`            | `creditTarget`      | (anonymous block, no OOAPI object)           | contributes `attributes` |
   | `learningOutcome` | `learningOutcomeId` | `/learning-outcomes/{learningOutcomeId}`     | excluded (display only)  |
 
-  **`attributes`** carries the numeric values used by `ConstraintSet`
+  **`attributes`** carries the numeric values used by 'allChildrenRules'
   evaluation. Standard keys: `ects`, `sbu`, `contactHours`, `level`.
   Custom keys are prefixed with `x-`. Learning outcome parts SHOULD have
   an empty or absent `attributes` map.
 
-  **`name`** falls back to the referenced OOAPI object's `name[0].value`
+  **`name`** falls back to the referenced OEAPI object's `name[0].value`
   when absent. Consumers SHOULD display `name` if present, otherwise
   resolve the FK reference.
 type: object
 required:
   - programmePartId
-  - leafType
+  - programmePartType
   - displayOrder
 properties:
   programmePartId:
@@ -32,17 +32,8 @@ properties:
     description: Unique identifier for this part.
     example: b1000000-0000-0000-0000-000000000001
 
-  leafType:
-    type: string
-    enum:
-      - course
-      - programme
-      - ects
-      - learningOutcome
-    description: |
-      Discriminator determining which FK field is populated and whether
-      this part contributes to constraint evaluation.
-    example: course
+  programmePartType:
+    $ref: '../enumerations/programmePartType.yaml'
 
   # ── FK references ──────────────────────────────────────────────────────────
   courseId:
@@ -52,7 +43,7 @@ properties:
     format: uuid
     description: |
       Reference to an OOAPI `Course` (`/courses/{courseId}`).
-      MUST be a valid UUID when `leafType: course`; null otherwise.
+      MUST be a valid UUID when `programmePartType: course`; null otherwise.
     example: c1000000-0000-0000-0000-000000000001
 
   programmeId:
@@ -63,7 +54,7 @@ properties:
     description: |
       Reference to an OOAPI `Programme` (`/programmes/{programmeId}`).
       Typically used for minors, honours tracks, or joint-degree
-      sub-programmes. MUST be set when `leafType: programme`; null otherwise.
+      sub-programmes. MUST be set when `programmePartType: programme`; null otherwise.
     example: null
 
   learningOutcomeId:
@@ -74,7 +65,7 @@ properties:
     description: |
       Reference to an OOAPI `LearningOutcome`
       (`/learning-outcomes/{learningOutcomeId}`).
-      MUST be set when `leafType: learningOutcome`; null otherwise.
+      MUST be set when `programmePartType: learningOutcome`; null otherwise.
       Parts of this type are display-only; `attributes` SHOULD be empty.
     example: null
 
@@ -85,7 +76,7 @@ properties:
     minimum: 0
     description: |
       ECTS credit budget for an anonymous free-credit block
-      (e.g. "12 ECTS free choice"). MUST be set when `leafType: ects`;
+      (e.g. "12 ECTS free choice"). MUST be set when `programmePartType: ects`;
       null otherwise. Not a reference to an OOAPI object.
     example: null
 
@@ -93,7 +84,7 @@ properties:
   attributes:
     type: object
     description: |
-      Numeric attribute values used by `ConstraintSet` evaluation.
+      Numeric attribute values used by `allChildrenRules` evaluation.
       Each key corresponds to a `ProgrammeConstraint.key` in the
       enclosing or ancestor rule's `constraints`.
 
@@ -135,14 +126,26 @@ properties:
     type: integer
     minimum: 0
     description: |
-      Display position of this part within its parent node's `parts[]`.
+      Display position of this part within its parent node's `programmeParts[]`.
       Lower values appear first. Controls rendering order only — carries
       no business rule or prerequisite semantics.
     example: 0
 
+# ── Extensionmechanisms  ────────────────────────────────────────────────── 
+
+  consumer:
+    oneOf:
+      - $ref: './Consumer.yaml'
+      - type: 'null'
+  ext:
+    oneOf:
+      - $ref: './Ext.yaml'
+      - type: 'null' 
+ # ── Example ────────────────────────────────────────────────────────────────
+      
 example:
   programmePartId: b1000000-0000-0000-0000-000000000001
-  leafType: course
+  programmePartType: course
   courseId: c1000000-0000-0000-0000-000000000001
   programmeId: null
   learningOutcomeId: null
