@@ -1,0 +1,10 @@
+type: string
+x-oeapi-extensible-enum:
+  - course
+  - programme
+  - ects
+  - learningOutcome
+description: |
+  Discriminator determining which FK field is populated and whether
+  this part contributes to constraint evaluation.
+example: course
