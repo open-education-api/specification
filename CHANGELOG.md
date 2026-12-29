@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Release 6.0 changes
 
+## [6.0-final Add propect, applicant and enum to person affiliatations] - 2026-12-28
+
+### Added
+- Added `prospect`, `applicant` and `alum` to the person affiliations to support
+  the orientation, application and registration processes.
+
 ## [6.0-final Fix x-ooapi-extensible-enum to x-oeapi-extensible-enum] - 2026-12-03
 
 ### Fixed
